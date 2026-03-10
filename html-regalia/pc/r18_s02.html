@@ -1,0 +1,475 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<script src="https://libs.games.dmm.com/js/dmg_i3_tracking_tag.js"></script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge, chrome=1" />
+<meta name="referrer" content="origin"/> 
+<meta name="description" content="三国レガリア">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三国レガリア">
+<meta property="og:description" content="三国レガリア">
+<meta property="og:image" content="./images/sns-share.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="三国レガリア">
+<meta name="twitter:description" content="三国レガリア">
+<meta name="twitter:image" content="./images/sns-share.jpg">
+<title>三国レガリア</title>
+<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+
+<link rel="stylesheet" href="./js/style.css?<?=date()?>">
+<link rel="stylesheet" href="./dmm/dmmheader.css" type="text/css">
+<link rel="stylesheet" href="./js/featherlight.css" />
+<link rel="stylesheet" href="./js/jquery.modal.min.css" />
+
+<script src="./js/jquery-2.2.4.min.js"></script>
+<script src="./js/jquery.modal.min.js"></script>
+<script src="./js/featherlight.js"></script>
+
+</head>
+<script>
+<!--
+function chkbox(val) {
+	img = $('#chbtn'+val).attr('src');
+	if(img=="./images/check_off.png") {
+		$('#chbtn'+val).attr('src',"./images/check_on.png");
+	}
+	else {
+		$('#chbtn'+val).attr('src',"./images/check_off.png");
+	}
+}
+
+function goSubmit() {
+	var f = document.sform;
+
+	img1 = $('#chbtn1').attr('src');
+	img2 = $('#chbtn2').attr('src');
+
+	if(img1=="./images/check_off.png") {
+		alert("お知らせを受け取る");
+		return;
+	}
+	if(img2=="./images/check_off.png") {
+		alert("プロフィール等に表示する");
+		return;
+	}
+	//	location.href="index.html/#img_topagree";
+}
+
+//-->
+</script>
+<script>
+<!--
+var nowAudio;
+var nowChar = "01";
+
+function fncSoundPlay(val) {
+	fileName = "0"+val+".mp3";
+	fileName = nowChar+"_"+fileName;
+	var audio = new Audio("./images/"+fileName);
+	try
+	{
+		if(typeof nowAudio == "undefined" || nowAudio == null || nowAudio == "") {
+		} else {			
+			nowAudio.pause();
+			nowAudio.currentTime = 0;
+		}
+		nowAudio = audio;		
+	}
+	catch (e) {		
+	}	
+
+	for(i=1;i<=3;i++) {
+		$(".voice_0"+i).css({"background":"url(./images/voice_0"+i+".png",'background-repeat' : 'no-repeat','background-position':'center center'});
+	}
+	$(".voice_0"+val).css({"background":"url(./images/voice_0"+val+"_on.gif",'background-repeat' : 'no-repeat','background-position':'center center'});
+	audio.load();
+	audio.volume = 1;
+	audio.play();
+}
+
+
+function clickChar(val) {
+	try {
+		nowAudio.pause();
+		nowAudio.currentTime = 0;
+		for(i=1;i<=3;i++) {
+			$(".voice_0"+i).css({"background":"url(./images/voice_0"+i+".png",'background-repeat' : 'no-repeat','background-position':'center center'});
+		}
+	} catch (e){
+	}
+
+	for(i=1;i<=8;i++) {
+		$("#ch"+i).attr("src","./images/ch_s_0"+i+"_off.png");
+	}
+	$("#ch"+val).attr("src","./images/ch_s_0"+val+"_on.png");
+	$("#chbg").attr("src","./images/ch_b_0"+val+".png");
+	nowChar = "0"+val;
+}
+
+function copyWmodal(val) {
+	$("#modalLay").css("max-width","50%");
+	$("#modalLay").html(val);
+	$("#modalLay").modal({
+		fadeDuration:300,
+		maxWidth:"1500",
+		showClose: true,
+	});
+}
+
+$(window).scroll(function () {
+		var here1 = $("#cate_01").offset().top;
+		var here2 = $("#cate_02").offset().top;
+		var here3 = $("#cate_03").offset().top;
+		var here4 = $("#cate_04").offset().top;
+		var here5 = $("#cate_05").offset().top;
+		var here6 = $("#cate_06").offset().top;
+		var here7 = $("#cate_07").offset().top;
+		var here8 = $("#cate_08").offset().top;
+		var topsize = "40px";
+		if($(this).scrollTop()>=39) topsize = "0px";
+		$(".gnb").css("top", topsize);
+
+		 if($(this).scrollTop()<here2) $("#gnb_01_lay").attr("src", "./images/gnb_01_on.png");
+		 else $("#gnb_01_lay").attr("src", "./images/gnb_01_off.png");
+		 
+		 if($(this).scrollTop()>=here2 && $(this).scrollTop()<here3) $("#gnb_02_lay").attr("src", "./images/gnb_02_on.png");
+		 else $("#gnb_02_lay").attr("src", "./images/gnb_02_off.png");
+		 
+		 if($(this).scrollTop()>=here3 && $(this).scrollTop()<here4) $("#gnb_03_lay").attr("src", "./images/gnb_03_on.png");
+		 else $("#gnb_03_lay").attr("src", "./images/gnb_03_off.png");
+		 
+		 if($(this).scrollTop()>=here4 && $(this).scrollTop()<here5) $("#gnb_04_lay").attr("src", "./images/gnb_04_on.png");
+		 else $("#gnb_04_lay").attr("src", "./images/gnb_04_off.png");
+		 
+		 if($(this).scrollTop()>=here5 && $(this).scrollTop()<here6) $("#gnb_05_lay").attr("src", "./images/gnb_05_on.png");
+		 else $("#gnb_05_lay").attr("src", "./images/gnb_05_off.png");
+		 
+		 if($(this).scrollTop()>=here6 && $(this).scrollTop()<here7) $("#gnb_06_lay").attr("src", "./images/gnb_06_on.png");
+		 else $("#gnb_06_lay").attr("src", "./images/gnb_06_off.png");
+
+		 if($(this).scrollTop()>=here7 && $(this).scrollTop()<here8) $("#gnb_07_lay").attr("src", "./images/gnb_07_on.png");
+		 else $("#gnb_07_lay").attr("src", "./images/gnb_07_off.png");
+		 
+		 if($(this).scrollTop()>=here8) {
+			 $("#gnb_08_lay").attr("src", "./images/gnb_08_on.png");
+		 } else {
+			 $("#gnb_08_lay").attr("src", "./images/gnb_08_off.png");		 
+		 }
+});
+//-->
+</script>
+<body style="background:transparent url(./images/bg_main.jpg?v=20250001)">
+
+
+
+
+<div id="wrap">	
+    <?include "dmm_r18/dmmnavi.html";?>
+	<div id="modalLay" class="modal">
+	  <a href="#" rel="modal:close">닫기</a>
+	</div>
+	<div id="gnbLay">
+	</div>
+	
+	<div class="gnb" align="center" style="top:40px;">
+		<img src="./images/logo_s.png" border="0"><img src="./images/spacer.gif" width="100" border="0">
+		<a href="#cate_01"><img src="./images/gnb_01_on.png" border="0" id="gnb_01_lay"></a>
+		<a href="#cate_02"><img src="./images/gnb_02_off.png" border="0" id="gnb_02_lay"></a>
+		<a href="#cate_03"><img src="./images/gnb_03_off.png" border="0" id="gnb_03_lay"></a>
+		<a href="#cate_04"><img src="./images/gnb_04_off.png" border="0" id="gnb_04_lay"></a>
+		<a href="#cate_05"><img src="./images/gnb_05_off.png" border="0" id="gnb_05_lay"></a>
+		<a href="#cate_06"><img src="./images/gnb_06_off.png" border="0" id="gnb_06_lay"></a>
+		<a href="#cate_07"><img src="./images/gnb_07_off.png" border="0" id="gnb_07_lay"></a>
+		<a href="#cate_08"><img src="./images/gnb_08_off.png" border="0" id="gnb_08_lay"></a>
+	</div>	
+
+    <div class="sub_div" style="background:transparent url(./images/bg_01.jpg?v=20250001) no-repeat scroll center top;" id="cate_01">
+	
+	
+        <div class="img_topsns" align="right">
+			<div style="margin-right:90px">
+				<ul>
+				<li><a href="x" target="_blank"><img src="./images/btn_sns_x.png" border="0" /></a></li>
+				<li><a href="discord" target="_blank"><img src="./images/btn_sns_d.png" border="0" /></a></li>
+				<li><a href="youtube" target="_blank"><img src="./images/btn_sns_y.png" border="0" /></a></li>
+				</ul>
+			</div>
+		</div>
+		
+		
+        <div class="img_topcopy">
+		<img src="./images/title_big.png" />
+		</div>
+		
+		
+		
+		
+        <div class="agree_title">
+			<img src="./images/tt_after.png" /><!-- 타이틀 런칭후 <img src="./images/tt_after.png" /> -->
+		</div>
+		
+		<!-- PC -->
+        <div class="agree_left_dmm">
+		<font color="#FFFFFF">PCクライアント版</font>
+		<a href="PC링크"><img src="./images/btn_fanza_after.png" /></a>
+		</div>
+        <div class="agree_left_dmm_text" align="left">
+		<input type="checkbox" class="skipDetail_notification" id="a1" checked>&nbsp;<font color="#FFFFFF">お知らせを受け取る</font><br />
+		<input type="checkbox" class="skipDetail_myapp" id="a2" checked><label for="a2">&nbsp;<font color="#FFFFFF">プロフィール等に表示する</font></label>		
+		</div>
+        <div class="agree_right_dmm">
+		<font color="#FFFFFF">Android版</font>
+		<img src="./images/qr.png" />
+		</div>
+        <div class="agree_right_dmm_text">
+		<font color="#FFFFFF">提供：ANTIC TECNOLOGY LIMITED</font>
+		</div>
+        <div class="img_topagree_bg"></div>
+		
+
+
+		<!-- Mobile
+        <div class="agree_left_mobile">
+		<a href="Ios링크"><img src="./images/btn_ios_pre.png" /></a>
+		</div>
+        <div class="agree_right_mobile">
+		<a href="Google링크"><img src="./images/btn_google_pre.png" /></a>
+		</div>
+		 -->
+
+
+		
+        <video id="" autoplay muted loop playsinline>
+        <source src="./images/bg_01.mp4?v=2025004" type="video/mp4">
+        </video>
+    </div>
+    <div class="sub_div" style="background:transparent url(./images/bg_02.jpg?v=20250001) no-repeat scroll center top;" id="cate_02">		
+        <div class="img_banner" align="right">
+			<div style="margin-right:90px">
+				<ul>
+					<li><img src="./images/banner_01.png" style="margin-top:10px;"><img src="./images/banner_02.png" style="margin-top:10px;"></li>
+					<li><img src="./images/banner_03.png" style="margin-top:10px;"><img src="./images/banner_04.png" style="margin-top:10px;"></li>
+					<li><img src="./images/banner_05.png" style="margin-top:10px;"></li>
+				</ul>
+			</div>
+        </div>
+        <img src="./images/blank.png" />
+    </div>
+    <div class="sub_div" style="background:transparent url(./images/bg_03.jpg?v=20250001) no-repeat scroll center top;" id="cate_03">
+        <img src="./images/blank.png" />
+    </div>
+
+
+	
+    <div class="sub_div" style="background:transparent url(./images/bg_04.jpg) no-repeat scroll center top;" id="cate_04">
+        <div class="img_thum" align="left">
+			<div style="margin-left:70px">
+				<a href="javascript:clickChar('1');"><img src="./images/ch_s_01_on.png" id="ch1" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('2');"><img src="./images/ch_s_02_off.png" id="ch2" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('3');"><img src="./images/ch_s_03_off.png" id="ch3" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('4');"><img src="./images/ch_s_04_off.png" id="ch4" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('5');"><img src="./images/ch_s_05_off.png" id="ch5" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('6');"><img src="./images/ch_s_06_off.png" id="ch6" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('7');"><img src="./images/ch_s_07_off.png" id="ch7" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('8');"><img src="./images/ch_s_08_off.png" id="ch8" border="0" style="margin-top:10px;"></a>
+			</div>
+        </div>
+        <div class="img_voice" align="left">
+			<div style="margin-left:70px">
+				<input type="button" class="voice_01" onclick="fncSoundPlay('1')" border="0">
+				<input type="button" class="voice_02" onclick="fncSoundPlay('2')" border="0">
+				<input type="button" class="voice_03" onclick="fncSoundPlay('3')" border="0">
+			</div>
+        </div>
+        <img src="./images/ch_b_01.png" id="chbg" />
+    </div>
+	
+	
+	
+    <div class="sub_div" style="background:transparent url(./images/bg_05.jpg?v=20250001) no-repeat scroll center top;" id="cate_05">
+        <div class="img_movie">
+            <video src="./images/sample.mp4" width="1000" height="563" controls></video>
+        </div>
+
+        <img src="./images/blank.png" />
+    </div>
+	
+    <div class="sub_div" style="background:transparent url(./images/bg_06.jpg?v=20250001) no-repeat scroll center top;" id="cate_06">
+        <div class="img_shot">
+            <div class="game_ban">
+                <input type="radio" name="slide" id="slide01" checked>
+                <input type="radio" name="slide" id="slide02">
+                <input type="radio" name="slide" id="slide03">
+                <input type="radio" name="slide" id="slide04">
+                <input type="radio" name="slide" id="slide05">
+                <div class="slidewrap">
+                    <ul class="slidelist">
+                        <!-- 슬라이드 영역 -->
+                        <li class="slideitem">
+                        <img src="./images/shot_01.png" />
+                        </li>
+                        <li class="slideitem">
+                        <img src="./images/shot_02.png" />
+                        </li>
+                        <li class="slideitem">
+                        <img src="./images/shot_03.png" />
+                        </li>
+                        <li class="slideitem">
+                        <img src="./images/shot_04.png" />
+                        </li>
+                        <li class="slideitem">
+                        <img src="./images/shot_05.png" />
+                        </li>
+                        <!-- 좌,우 슬라이드 버튼 -->
+                        <div class="slide-control">
+                            <div>
+                                <label for="slide05" class="left"></label>
+                                <label for="slide02" class="right"></label>
+                            </div>
+                            <div>
+                                <label for="slide01" class="left"></label>
+                                <label for="slide03" class="right"></label>
+                            </div>
+                            <div>
+                                <label for="slide02" class="left"></label>
+                                <label for="slide04" class="right"></label>
+                            </div>
+                            <div>
+                                <label for="slide03" class="left"></label>
+                                <label for="slide05" class="right"></label>
+                            </div>
+                            <div>
+                                <label for="slide04" class="left"></label>
+                                <label for="slide01" class="right"></label>
+                            </div>
+                        </div>
+                    </ul>
+                    <!-- 페이징 -->
+                    <ul class="slide-pagelist">
+                        <li><label for="slide01"></label></li>
+                        <li><label for="slide02"></label></li>
+                        <li><label for="slide03"></label></li>
+                        <li><label for="slide04"></label></li>
+                        <li><label for="slide05"></label></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <img src="./images/blank.png" />
+    </div>
+
+    <div class="sub_div_line" style="background:transparent url(./images/bg_07.jpg?v=20250001) no-repeat scroll center top;" id="cate_07">
+        <div class="img_line" align="center">
+				<a class="twitter-timeline" href="https://twitter.com/relicfantasia?ref_src=twsrc%5Etfw" width="1200" height="624">Tweets by relicfantasia</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        </div>
+        <img src="./images/blank.png" />
+    </div>
+	
+	
+    <div class="sub_div" style="background:transparent url(./images/bg_08.jpg?v=20250001) no-repeat scroll center top;" id="cate_08">
+	
+	
+        <div class="footer_text01" align="left">
+		<font color="#FFFFFF">
+		■DMM GAME PLAYER<br />
+		OS：Microsoft Windows(R)10、11（32/64bit）<br />
+		CPU：Intel(R) Core i5以上<br />
+		メモリ：8GB以上
+		</font>
+		</div>
+		
+		
+        <div class="footer_text02" align="left">
+		<font color="#FFFFFF">
+		■DMM GAMES ストア(Android版)<br />
+		Android OS 9.0以上
+		</font>
+		</div>
+		
+		
+        <div class="footer_text03" align="center">
+		<font color="#FFFFFF">
+		※対応環境以外は動作保証の対象外となります。<br />
+		また、ご利用の端末状況により安定した動作をしない場合がございます。<br />
+		※PCでプレイする場合、アンチウィルスソフトの設定によっては<br />
+		アプリケーションの通信がブロックされる場合がございます。<br />
+		接続を許可に設定してから再度お試しください。
+		</font>
+		</div>
+		
+		
+        <div class="footer_link01" align="center">
+
+		<!-- PC -->
+        <div class="agree_left_dmm_m">
+		<font color="#FFFFFF">PCクライアント版</font>
+		<a href="PC링크"><img src="./images/btn_fanza_after.png" /></a>
+		</div>
+        <div class="agree_right_dmm_m">
+		<font color="#FFFFFF">Android版</font>
+		<img src="./images/qr.png" />
+		</div>
+		
+
+		<!-- Mobile
+        <div class="agree_left_mobile_m">
+		<a href="Ios링크"><img src="./images/btn_ios_pre.png" /></a>
+		</div>
+        <div class="agree_right_mobile_m">
+		<a href="Google링크"><img src="./images/btn_google_pre.png" /></a>
+		</div> 
+		-->
+
+
+
+		</div>
+		
+		
+        <div class="footer_modal" align="center">
+            <font color="#FFFFFF">
+            <a href="javascript:copyWmodal('내용1');" class="copy"><font color="#FFFFFF">利用規約</font></a>
+			
+			
+            <font color="6f6f6f">&nbsp;|&nbsp;</font>
+			
+			
+            <a href="javascript:copyWmodal('내용2');" class="copy"><font color="#FFFFFF">プライバシーポリシー</font></a>
+			
+			
+            <font color="6f6f6f">&nbsp;|&nbsp;</font>
+			
+			
+            <a href="javascript:copyWmodal('내용3');" class="copy"><font color="#FFFFFF">特定商取引法</font></a>
+			
+			
+            <font color="6f6f6f">&nbsp;|&nbsp;</font>
+			
+			
+            <a href="javascript:copyWmodal('내용4');" class="copy"><font color="#FFFFFF">資金決済法</font></a>
+			
+			
+            <font color="6f6f6f">&nbsp;|&nbsp;</font>
+			
+			
+            <a href="javascript:copyWmodal('내용5');" class="copy"><font color="#FFFFFF">お問い合わせ</font></a>
+			
+			
+            </font>
+        </div>
+		
+        <div class="footer_copy" align="center">
+		©ANTIC TECNOLOGY LIMITED. All Rights Reserved.
+		</div>
+		
+        <img src="./images/blank_copy.png" />
+    </div>
+</div>
+
+
+
+</body>
+</html>
+</body>

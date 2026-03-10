@@ -1,0 +1,614 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<!-- <script src="https://libs.games.dmm.com/js/dmg_i3_tracking_tag.js"></script> -->
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=Edge, chrome=1" />
+<meta name="referrer" content="origin"/> 
+<meta name="description" content="三国レガリア">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三国レガリア">
+<meta property="og:description" content="三国レガリア">
+<meta property="og:image" content="./images/sns-share.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="三国レガリア">
+<meta name="twitter:description" content="三国レガリア">
+<meta name="twitter:image" content="./images/sns-share.jpg">
+<title>三国レガリア</title>
+<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+
+<link rel="stylesheet" href="./js/style.css">
+<link rel="stylesheet" href="./dmm/dmmheader.css" type="text/css">
+<link rel="stylesheet" href="./js/featherlight.css" />
+<link rel="stylesheet" href="./js/jquery.modal.min.css" />
+
+<script src="./js/jquery-2.2.4.min.js"></script>
+<script src="./js/jquery.modal.min.js"></script>
+<script src="./js/featherlight.js"></script>
+<style>
+.sub_div { width:1920px; margin:0 auto; }
+</style>
+</head>
+<script>
+<!--
+function chkbox(val) {
+	img = $('#chbtn'+val).attr('src');
+	if(img=="./images/check_off.png") {
+		$('#chbtn'+val).attr('src',"./images/check_on.png");
+	}
+	else {
+		$('#chbtn'+val).attr('src',"./images/check_off.png");
+	}
+}
+
+function goSubmit() {
+	var f = document.sform;
+
+	img1 = $('#chbtn1').attr('src');
+	img2 = $('#chbtn2').attr('src');
+
+	if(img1=="./images/check_off.png") {
+		alert("お知らせを受け取る");
+		return;
+	}
+	if(img2=="./images/check_off.png") {
+		alert("プロフィール等に表示する");
+		return;
+	}
+	//	location.href="index.html/#img_topagree";
+}
+
+//-->
+</script>
+<script>
+<!--
+var nowAudio;
+var nowChar = "01";
+
+function fncSoundPlay(val) {
+	fileName = "0"+val+".mp3";
+	fileName = nowChar+"_"+fileName;
+	var audio = new Audio("./images/"+fileName);
+	try
+	{
+		if(typeof nowAudio == "undefined" || nowAudio == null || nowAudio == "") {
+		} else {			
+			nowAudio.pause();
+			nowAudio.currentTime = 0;
+		}
+		nowAudio = audio;		
+	}
+	catch (e) {		
+	}	
+
+	for(i=1;i<=3;i++) {
+		$(".voice_0"+i).css({"background":"url(./images/voice_0"+i+".png",'background-repeat' : 'no-repeat','background-position':'center center'});
+	}
+	$(".voice_0"+val).css({"background":"url(./images/voice_0"+val+"_on.gif",'background-repeat' : 'no-repeat','background-position':'center center'});
+	audio.load();
+	audio.volume = 1;
+	audio.play();
+}
+
+
+function clickChar(val) {
+	try {
+		nowAudio.pause();
+		nowAudio.currentTime = 0;
+		for(i=1;i<=3;i++) {
+			$(".voice_0"+i).css({"background":"url(./images/voice_0"+i+".png",'background-repeat' : 'no-repeat','background-position':'center center'});
+		}
+	} catch (e){
+	}
+
+	for(i=1;i<=8;i++) {
+		$("#ch"+i).attr("src","./images/ch_s_0"+i+"_off.png");
+	}
+	$("#ch"+val).attr("src","./images/ch_s_0"+val+"_on.png");
+	$("#chbg").attr("src","./images/ch_b_0"+val+".png");
+	nowChar = "0"+val;
+}
+
+function copyWmodal(val) {
+	$("#modalLay").css("max-width","50%");
+	$("#modalLay").html(val);
+	$("#modalLay").modal({
+		fadeDuration:300,
+		maxWidth:"1500",
+		showClose: true,
+	});
+}
+
+$(window).scroll(function () {
+		var here1 = $("#cate_01").offset().top;
+		var here2 = $("#cate_02").offset().top;
+		var here3 = $("#cate_03").offset().top;
+		var here4 = $("#cate_04").offset().top;
+		var here5 = $("#cate_05").offset().top;
+		var here6 = $("#cate_06").offset().top;
+		var here7 = $("#cate_07").offset().top;
+		var here8 = $("#cate_08").offset().top;
+		var topsize = "0";
+		if($(this).scrollTop()>=0) topsize = "0px";
+		$(".gnb").css("top", topsize);
+
+		 if($(this).scrollTop()<here2) $("#gnb_01_lay").attr("src", "./images/gnb_01_on.png");
+		 else $("#gnb_01_lay").attr("src", "./images/gnb_01_off.png");
+		 
+		 if($(this).scrollTop()>=here2 && $(this).scrollTop()<here3) $("#gnb_02_lay").attr("src", "./images/gnb_02_on.png");
+		 else $("#gnb_02_lay").attr("src", "./images/gnb_02_off.png");
+		 
+		 if($(this).scrollTop()>=here3 && $(this).scrollTop()<here4) $("#gnb_03_lay").attr("src", "./images/gnb_03_on.png");
+		 else $("#gnb_03_lay").attr("src", "./images/gnb_03_off.png");
+		 
+		 if($(this).scrollTop()>=here4 && $(this).scrollTop()<here5) $("#gnb_04_lay").attr("src", "./images/gnb_04_on.png");
+		 else $("#gnb_04_lay").attr("src", "./images/gnb_04_off.png");
+		 
+		 if($(this).scrollTop()>=here5 && $(this).scrollTop()<here6) $("#gnb_05_lay").attr("src", "./images/gnb_05_on.png");
+		 else $("#gnb_05_lay").attr("src", "./images/gnb_05_off.png");
+		 
+		 if($(this).scrollTop()>=here6 && $(this).scrollTop()<here7) $("#gnb_06_lay").attr("src", "./images/gnb_06_on.png");
+		 else $("#gnb_06_lay").attr("src", "./images/gnb_06_off.png");
+
+		 if($(this).scrollTop()>=here7 && $(this).scrollTop()<here8) $("#gnb_07_lay").attr("src", "./images/gnb_07_on.png");
+		 else $("#gnb_07_lay").attr("src", "./images/gnb_07_off.png");
+		 
+		 if($(this).scrollTop()>=here8) {
+			 $("#gnb_08_lay").attr("src", "./images/gnb_08_on.png");
+		 } else {
+			 $("#gnb_08_lay").attr("src", "./images/gnb_08_off.png");		 
+		 }
+});
+//-->
+</script>
+<body style="background:transparent url(./images/bg_main.jpg?v=20250001)">
+
+
+<div id="wrap">	
+	<div id="modalLay" class="modal">
+	  <a href="#" rel="modal:close">X</a>
+	</div>
+	<div id="gnbLay">
+	</div>
+	
+	<div class="gnb" align="center">
+		<img src="./images/logo_s.png" border="0"><img src="./images/spacer.gif" width="100" border="0">
+		<a href="#cate_01"><img src="./images/gnb_01_on.png" border="0" id="gnb_01_lay"></a>
+		<a href="#cate_02"><img src="./images/gnb_02_off.png" border="0" id="gnb_02_lay"></a>
+		<a href="#cate_03"><img src="./images/gnb_03_off.png" border="0" id="gnb_03_lay"></a>
+		<a href="#cate_04"><img src="./images/gnb_04_off.png" border="0" id="gnb_04_lay"></a>
+		<a href="#cate_05"><img src="./images/gnb_05_off.png" border="0" id="gnb_05_lay"></a>
+		<a href="#cate_06"><img src="./images/gnb_06_off.png" border="0" id="gnb_06_lay"></a>
+		<a href="#cate_07"><img src="./images/gnb_07_off.png" border="0" id="gnb_07_lay"></a>
+		<a href="#cate_08"><img src="./images/gnb_08_off.png" border="0" id="gnb_08_lay"></a>
+	</div>
+
+    <div class="sub_div" style="background:transparent url(./images/bg_01.jpg?v=20250001) no-repeat scroll center top; background-size: 100% 100%;" id="cate_01">
+	
+        <div class="img_topsns" align="right">
+			<div style="margin-right:90px">
+				<ul>
+				<li><a href="https://x.com/sangokuregalia" target="_blank"><img src="./images/btn_sns_x.png" border="0" /></a></li>
+				<li><a href="https://discord.gg/NpgQPxBw5q" target="_blank"><img src="./images/btn_sns_d.png" border="0" /></a></li>
+				<li><a href="https://www.youtube.com/@sangokuregalia" target="_blank"><img src="./images/btn_sns_y.png" border="0" /></a></li>
+				<li><a href="https://www.facebook.com/sangokuregalia/" target="_blank"><img src="./images/btn_sns_f.png" border="0" /></a></li>
+				</ul>
+			</div>
+		</div>
+		
+        <div class="img_topcopy">
+		<img src="./images/title_big.png" />
+		</div>
+		
+        <div class="agree_title">
+			<img src="./images/tt_after.png" />
+		</div>
+		
+		<!-- PC 
+        <div class="agree_left_dmm">
+		<font color="#FFFFFF">PCクライアント版</font>
+		<a href="PC링크"><img src="./images/btn_dmm_pre.png" /></a>
+		</div>
+        <div class="agree_left_dmm_text" align="left">
+		<input type="checkbox" class="skipDetail_notification" id="a1" checked>&nbsp;<font color="#FFFFFF">お知らせを受け取る</font><br />
+		<input type="checkbox" class="skipDetail_myapp" id="a2" checked><label for="a2">&nbsp;<font color="#FFFFFF">プロフィール等に表示する</font></label>		
+		</div>
+        <div class="agree_right_dmm">
+		<font color="#FFFFFF">Android版</font>
+		<img src="./images/qr.png" />
+		</div>
+        <div class="agree_right_dmm_text">
+		<font color="#FFFFFF">提供：ANTIC TECNOLOGY LIMITED</font>
+		</div>
+        <div class="img_topagree_bg"></div>
+		-->
+
+		<!-- Mobile -->
+        <div class="agree_left_mobile">
+		<a href="Ios"><img src="./images/btn_ios_after.png" /></a>
+		</div>
+        <div class="agree_right_mobile">
+		<a href="Google"><img src="./images/btn_google_after.png" /></a>
+		</div>
+		 
+        <!-- <video id="" autoplay muted loop playsinline>
+        	<source src="./images/bg_01.mp4?v=2025004" type="video/mp4">
+        </video> -->
+		
+		<img src="./images/blank.png" />
+    </div>
+    <div class="sub_div" style="background:transparent url(./images/bg_02.jpg?v=20250001) no-repeat scroll center top;" id="cate_02">		
+        <div class="img_banner" align="right">
+			<div style="margin-right:90px">
+				<ul>
+					<li><img src="./images/banner_01.png" style="margin-top:10px;"><img src="./images/banner_02.png" style="margin-top:10px;"></li>
+					<li><img src="./images/banner_03.png" style="margin-top:10px;"><img src="./images/banner_04.png" style="margin-top:10px;"></li>
+					<li><img src="./images/banner_05.png" style="margin-top:10px;"></li>
+				</ul>
+			</div>
+        </div>
+        <img src="./images/blank.png" />
+    </div>
+    <div class="sub_div" style="background:transparent url(./images/bg_03.jpg?v=20250001) no-repeat scroll center top;" id="cate_03">
+        <img src="./images/blank.png" />
+    </div>
+
+
+	
+    <div class="sub_div" style="background:transparent url(./images/bg_04.jpg) no-repeat scroll center top;" id="cate_04">
+        <div class="img_thum" align="left">
+			<div style="margin-left:70px">
+				<a href="javascript:clickChar('1');"><img src="./images/ch_s_01_on.png" id="ch1" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('2');"><img src="./images/ch_s_02_off.png" id="ch2" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('3');"><img src="./images/ch_s_03_off.png" id="ch3" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('4');"><img src="./images/ch_s_04_off.png" id="ch4" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('5');"><img src="./images/ch_s_05_off.png" id="ch5" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('6');"><img src="./images/ch_s_06_off.png" id="ch6" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('7');"><img src="./images/ch_s_07_off.png" id="ch7" border="0" style="margin-top:10px;"></a>
+				<a href="javascript:clickChar('8');"><img src="./images/ch_s_08_off.png" id="ch8" border="0" style="margin-top:10px;"></a>
+			</div>
+        </div>
+        <div class="img_voice" align="left">
+			<div style="margin-left:70px">
+				<input type="button" class="voice_01" onclick="fncSoundPlay('1')" border="0">
+				<input type="button" class="voice_02" onclick="fncSoundPlay('2')" border="0">
+				<input type="button" class="voice_03" onclick="fncSoundPlay('3')" border="0">
+			</div>
+        </div>
+        <img src="./images/ch_b_01.png" id="chbg" />
+    </div>
+	
+	
+	
+    <div class="sub_div" style="background:transparent url(./images/bg_05.jpg?v=20250001) no-repeat scroll center top;" id="cate_05">
+        <div class="img_movie">
+            <video src="./images/sample.mp4" width="1000" height="563" controls></video>
+        </div>
+
+        <img src="./images/blank.png" />
+    </div>
+	
+    <div class="sub_div" style="background:transparent url(./images/bg_06.jpg?v=20250001) no-repeat scroll center top;" id="cate_06">
+        <div class="img_shot">
+            <div class="game_ban">
+                <input type="radio" name="slide" id="slide01" checked>
+                <input type="radio" name="slide" id="slide02">
+                <input type="radio" name="slide" id="slide03">
+                <input type="radio" name="slide" id="slide04">
+                <input type="radio" name="slide" id="slide05">
+                <div class="slidewrap">
+                    <ul class="slidelist">
+                        <!-- 슬라이드 영역 -->
+                        <li class="slideitem">
+                        <img src="./images/shot_01.png" />
+                        </li>
+                        <li class="slideitem">
+                        <img src="./images/shot_02.png" />
+                        </li>
+                        <li class="slideitem">
+                        <img src="./images/shot_03.png" />
+                        </li>
+                        <li class="slideitem">
+                        <img src="./images/shot_04.png" />
+                        </li>
+                        <li class="slideitem">
+                        <img src="./images/shot_05.png" />
+                        </li>
+                        <!-- 좌,우 슬라이드 버튼 -->
+                        <div class="slide-control">
+                            <div>
+                                <label for="slide05" class="left"></label>
+                                <label for="slide02" class="right"></label>
+                            </div>
+                            <div>
+                                <label for="slide01" class="left"></label>
+                                <label for="slide03" class="right"></label>
+                            </div>
+                            <div>
+                                <label for="slide02" class="left"></label>
+                                <label for="slide04" class="right"></label>
+                            </div>
+                            <div>
+                                <label for="slide03" class="left"></label>
+                                <label for="slide05" class="right"></label>
+                            </div>
+                            <div>
+                                <label for="slide04" class="left"></label>
+                                <label for="slide01" class="right"></label>
+                            </div>
+                        </div>
+                    </ul>
+                    <!-- 페이징 -->
+                    <ul class="slide-pagelist">
+                        <li><label for="slide01"></label></li>
+                        <li><label for="slide02"></label></li>
+                        <li><label for="slide03"></label></li>
+                        <li><label for="slide04"></label></li>
+                        <li><label for="slide05"></label></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <img src="./images/blank.png" />
+    </div>
+
+    <div class="sub_div_line_bak" style="margin:0 auto;padding-top:200px;  width:1920px; height: 880px; background:transparent url(./images/bg_07.jpg?v=20250001) no-repeat scroll center top;" id="cate_07">
+        <div class="img_line" align="center">
+				<a class="twitter-timeline" href="https://x.com/intent/follow?screen_name=sangokuregalia" width="1200" height="624">Tweets by sangokuregalia</a> <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+        </div>
+        <!-- <img src="./images/blank.png" /> -->
+    </div>
+	
+	
+    <div class="sub_div" style="background:transparent url(./images/bg_08.jpg?v=20250001) no-repeat scroll center top;" id="cate_08">
+
+
+
+        <div class="footer_m_text01" align="left">
+		<font color="#FFFFFF">
+		■iOS<br />
+		iOS 9.0以上
+		</font>
+		</div>
+		
+		
+        <div class="footer_m_text02" align="left">
+		<font color="#FFFFFF">
+		■Android<br />
+		Android 9.0以上
+		</font>
+		</div>
+		
+		
+        <div class="footer_m_text03" align="left">
+		<font color="#FFFFFF">
+		※対応環境以外は動作保証の対象外となります。<br />
+		また、ご利用の端末状況により安定した動作をしない場合がございます。<br />
+		※PCでプレイする場合、アンチウィルスソフトの設定によっては<br />
+		アプリケーションの通信がブロックされる場合がございます。<br />
+		接続を許可に設定してから再度お試しください。
+		</font>
+		</div>
+
+        <div class="footer_m_text04" align="left">
+		<font color="#FFFFFF">
+		※AppleとAppleのロゴは、米国およびその他の国で登録されたApple Inc.の商標です。<br />
+		※Google Play および Google Play ロゴは、Google LLC の商標です。<br />
+		※X（旧Twitter）」は、X Corp.の商標または登録商標です。
+		</font>
+		</div>
+
+		
+        <div class="footer_m_link01" align="center">
+		<!-- Mobile -->
+        <div class="agree_left_mobile_m">
+		<a href="Ios링크"><img src="./images/btn_ios_after.png" /></a>
+		</div>
+        <div class="agree_right_mobile_m">
+		<a href="Google링크"><img src="./images/btn_google_after.png" /></a>
+		</div> 
+
+
+
+		</div>
+		
+		
+       <div class="footer_modal" align="center">
+			<div id="content1" style="display:none">
+					第一条 はじめに<br>
+三国レガリアとは、ANTIC TECNOLOGY LIMITED（以下「弊社」といいます）が運営する「三国レガリア」と称するゲームアプリケーション（以下「本サービス」といいます）のことです。<br>
+本サービスの利用者（以下「お客様」といいます）は、本サービスをご利用するにあたり、利用規約（以下「本規約」といいます）のすべての記載内容に同意した上でご利用いただくものとします。<br>
+また、お客様が未成年（20歳未満）の場合は、保護者または親権者の方の同意を得た上で本サービスをご利用いただくものとします。<br>
+第二条 本規約の適用<br>
+本規約は日本国内での本サービス利用に際し、弊社及びお客様に適用されます。<br>
+弊社は、お客様への事前了承を得ることなく、本規約を変更できるものとします。<br>
+なお、お客様は本サービスの利用を継続する限り、本規約の変更に同意いただいたものとします。<br>
+第三条 初期費用･基本料金･通信環境<br>
+本サービスのご利用にあたって、弊社の運営サーバーなどと通信が必要となる場合があります。<br>
+各種通信環境の整備にかかる費用・支出については、お客様の責任と負担において行っていただくものとします。<br>
+また、お客様のオンライン環境において接続不能等の問題が発生した場合、本サービスの不使用、または使用不能を理由とした、お客様が負担した費用の返還には応じません。<br>
+本サービスをご利用いただくにあたり、アップデートプログラムやデータをダウンロードする必要がある場合があります。この場合、お客様において当該のアップデート・データダウンロード等を実行ください。<br>
+第四条 アカウントの管理責任<br>
+お客様は、本サービスの利用において、アカウントを保有する必要があります。<br>
+お客様のアカウントを利用して行われた本サービスの利用は、お客様による利用とみなされるものとし、当該利用により生じた費用その他一切の債務は、お客様が負担するものとします。<br>
+また、弊社はお客様のアカウントが第三者に使用されたことにより被るお客様の損害について、弊社に故意または重過失がある場合を除き、一切の責任を負わないものとします。<br>
+お客様は自身のアカウントを責任をもって管理するものとし、他者へのアカウント・その他権利の譲渡を行わないものとします。<br>
+また、アカウントを消失・削除した場合であっても、アカウントの復旧はできませんのでご注意ください。<br>
+第五条 利用料金<br>
+本サービスは、一部のサービスおよびコンテンツを除き、無料でご利用いただけます。<br>
+本サービスの利用料金は各種マーケットの購入画面に表示されている金額によります。<br>
+本サービスは、運営上必要と見なす時及び各種データ通信環境の影響によりご利用いただけない期間が発生します。<br>
+未成年者のお客様が有料サービスをご利用いただく場合、保護者または親権者が同意した上で行うものとします。<br>
+また、未成年者のお客様による決済が行われた場合、当該決済について保護者または親権者が同意したものとみなします。<br>
+お客様は所定の方法により自己のアカウントに本サービスの仮想通貨をチャージし、チャージした仮想通貨を消費することにより、本サービスにおいてアイテム･サービス等を取得することができます。<br>
+仮想通貨の消費について、お客様が同種の仮想通貨につき有償分と無償分を同時に保有している場合、有償分が先に消費されます。<br>
+第六条 サービスの利用停止・中断・終了<br>
+本サービスは、弊社の事情により、機能の一部またはその全ての使用を制限、中止または提供を中断、終了させていただく場合があります。<br>
+なお、本サービスの使用の制限、中止、または提供の中断、終了によりお客様に発生する損害について、弊社は、弊社の責に帰する事由による場合を除き、いかなる責任も負いません。<br>
+お客様が本規約に違反したと弊社が判断した場合、または本サービスを180日以上利用、アクセスしていない場合、弊社は事前の通知を行うことなく、当該のアカウントに対して本サービスの使用を制限、中止または提供を中断、終了を行うことができるものとします。<br>
+第七条 知的財産権<br>
+本サービスにおいて弊社がお客様に提供する、画像・映像・音楽・文章・プログラム・情報等(以下「コンテンツ」といいます)に関する著作権その他一切の知的財産権は弊社または弊社に権利許諾したライセンサーに帰属し、お客様は弊社及びライセンサーの許諾を得ずにコンテンツを第三者に使用させたり公開させたりすることはできません。<br>
+お客様は、本サービスから提供されるコンテンツを、そのダウンロードを行った本アプリ対応機種端末上でのみお使いいただけます。<br>
+お客様は本アプリを弊社に無断で転載、複製、修正、蓄積、リバースエンジニアリングまたは転送してはいけません。<br>
+お客様は本サービスに関する弊社及び第三者の権利を侵害したり、またはその恐れがあるような行為を一切行ってはなりません。<br>
+お客様は著作権法に定める私的使用の範囲を超えて本サービスに係るコンテンツを使用することはできません。<br>
+お客様が本条の規定に違反して問題が生じた場合、お客様は自己の費用と責任において問題を解決するものとし、当社及び第三者に迷惑や損害を与えてはなりません。<br>
+第八条 禁止事項<br>
+本サービスをご利用いただくにあたり、以下の行為を行わないでください。<br>
+①憲法、条約、法律、条例その他の法令、または本規約に違反する行為、またはそのおそれのある行為<br>
+②本サービスに影響を与える外部ツールの利用・作成・頒布・販売等を行う行為<br>
+③本サービスのパラメーターデータを操作または変更しようとする行為<br>
+④弊社が本来意図しない動作を利用して本サービス内での利益を得ようとする行為（リアルマネートレードを含むがこれに限られない）<br>
+⑤本サービスのアプリケーションその他関連サービスに対する逆アセンブル、逆コンパイル、リバースエンジニアリング、その他本アプリのソースコード、構造、アイデア等を解析するような行為<br>
+⑥本サービスのアプリケーションその他関連サービスに対する複製、送信、譲渡、貸与、翻訳、翻案、改変、他のソフトウェアと結合等する行為<br>
+⑦本サービスに組み込まれているセキュリティデバイスまたはセキュリティコードを破壊するような行為<br>
+⑧BOT、チートツール、その他の技術的手段を利用する行為等本アプリのサービスを不正に操作する行為<br>
+⑨その他、本サービスに関して本サービス提供者が有する権利を侵害する行為<br>
+⑩当社、他のお客様その他の実在または架空の第三者へのなりすまし<br>
+⑪第三者が上記各行為を行うことを助長する行為<br>
+⑫本サービス及び本規約に基づく本サービスの利用権を第三者に再許諾、譲渡、移転またはその他の方法で処分する行為<br>
+⑬サービスに付されている著作権表示及びその他の権利表示を除去または変更する行為<br>
+⑭メールアドレスや電話番号といった個人情報を教える発言や行為<br>
+⑮アダルトサイトや出会い系サイト等へのリンクを掲載する行為<br>
+⑯犯罪行為および犯罪予告、犯罪の指南その他犯罪を惹起する行為<br>
+⑰個人的な出会いを目的とした発言や行為<br>
+⑱誹謗中傷に該当する発言や行為<br>
+⑲公序良俗に反する行為、セクシャルハラスメント等の人を不快にさせる発言や行為<br>
+⑳他サービス、商品、宗教などへの勧誘を目的とした発言や行為<br>
+㉑その他、違法行為や迷惑行為など弊社が不適切と判断する行為<br>
+㉒本サービス内で取得したアイテム、通貨等を現実世界で金銭と交換する行為、またはインターネットオークション等で売買する行為<br>
+㉓他人のID等の識別符号を不正に利用しゲームにアクセスする行為<br>
+㉔その他、弊社が不適切と判断する行為<br>
+お客様が本規約のいずれかの条項に違反したときは、お客様に対して本規約に基づく本サービスの利用を終了させることができます。その場合、弊社はお客様に対して何らの責任を負うものではありません。<br>
+第九条 免責事項<br>
+弊社は、本サービスの利用により発生したお客様の損害については、一切の賠償責任を負いません。<br>
+お客様が、本サービスを利用することにより、第三者に対し損害を与えた場合、 お客様は自己の費用と責任においてこれを賠償するものとします。<br>
+弊社は本サービスに発生した不具合、エラー、障害等により本サービスが利用できないことによって引き起こされた損害、及び商品の提供不能、中断について一切の賠償責任を負いません。<br>
+本サービスは、弊社がその時点で提供可能なものとします。弊社は提供する情報、コンテンツおよびソフトウェア等の情報についてその完全性、正確性、適用性、有用性、利用可能性、 安全性、確実性等につきいかなる保証も一切しません。<br>
+弊社はお客様に対して、適宜情報提供やアドバイスを行うことがありますが、その結果について責任を負わないものとします。<br>
+弊社は、本アプリの不具合その他を補修する義務および本アプリを改良または改善する義務は負いません。ただし、お客様に本アプリのアップデート版またはバージョンアップ情報等を提供する場合があります。この場合、かかるアップデート版またはバージョンアップ情報等も本アプリとして扱い、これらにも本規約が当然に適用されます。<br>
+本サービスが何らかの外的要因によりデータ破損等をした場合、弊社はその責任を負いません。<br>
+第十条 賠償責任<br>
+お客様が本規約に違反したことにより、弊社または第三者へ損害（合理的な弁護士費用を含みますがこれに限られません）を与えた場合、弊社または第三者に対し、法令の適用その他の事由により、弊社がお客様に対して過失により責任を負う場合(故意又は重過失による場合を除く)、弊社のお客様に対する損害賠償責任額は、お客様が本サービスに対して弊社に支払った直近一ヶ月分の利用料金総額を上限とします。<br>
+第十一条 協議事項・管轄<br>
+本規約は日本法に準拠するものとし、日本法に従い解釈されるものとします。<br>
+本サービス、本規約に関する一切の訴訟その他の紛争については、東京地方裁判所を第一審の専属的合意管轄裁判所とします。
+				</div>
+				
+			<div id="content2" style="display:none">
+プライバシーポリシー（個人情報保護方針）<br>
+ANTIC TECNOLOGY LIMITED（以下「当社」）は、以下のとおり個人情報保護方針を定め、個人情報保護の仕組みを構築し、全従業員に個人情報保護の重要性の認識と取組みを徹底させることにより、個人情報の保護を推進致します。<br>
+個人情報の管理<br>
+当社は、お客さまの個人情報を正確かつ最新の状態に保ち、個人情報への不正アクセス・紛失・破損・改ざん・漏洩などを防止するため、セキュリティシステムの維持・管理体制の整備・社員教育の徹底等の必要な措置を講じ、安全対策を実施し個人情報の厳重な管理を行ないます。<br>
+個人情報の利用目的<br>
+お客さまからお預かりした個人情報は、当社からのご連絡や業務のご案内やご質問に対する回答として、電子メールや資料のご送付に利用いたします。<br>
+個人情報の第三者への開示・提供の禁止<br>
+当社は、お客さまよりお預かりした個人情報を適切に管理し、次のいずれかに該当する場合を除き、個人情報を第三者に開示いたしません。<br>
+・お客さまの同意がある場合<br>
+・お客さまが希望されるサービスを行なうために当社が業務を委託する業者に対して開示する場合<br>
+・法令に基づき開示することが必要である場合<br>
+個人情報の安全対策<br>
+当社は、個人情報の正確性及び安全性確保のために、セキュリティに万全の対策を講じています。<br>
+ご本人の照会<br>
+お客さまがご本人の個人情報の照会・修正・削除などをご希望される場合には、ご本人であることを確認の上、対応させていただきます。<br>
+法令、規範の遵守と見直し<br>
+当社は、保有する個人情報に関して適用される日本の法令、その他規範を遵守するとともに、本ポリシーの内容を適宜見直し、その改善に努めます。<br>
+免責<br>
+以下の場合は、当社は何ら責任を負いません。<br>
+・ご本人が当社サービスの機能または別の手段を用いて第三者に個人情報を明らかにした場合<br>
+・ご本人が当社サービス上にて開示した情報等により、個人を識別できてしまった場合
+			</div>
+
+			<div id="content3" style="display:none">
+特定商取引法に基づく表記<br>
+・販売業者名<br>
+ANTIC TECNOLOGY LIMITED<br>
+・代表者名<br>
+LI XUEMEI<br>
+・所在地<br>
+ROOM 605,6/F,FA YUEN COMMERCIAL BUILDING,75-77 FA YUEN STREET, MONGKOK,KOWLOON,HONGKONG<br>
+・お問い合わせ先<br>
+お問い合わせについては<br>
+公式サイトの「お問い合わせ」より受け付けております。<br>
+受付時間：月～金曜日 10：00～18：00（土・日・祝日および弊社指定休日を除く）<br>
+・販売価格<br>
+商品購入ページに掲載しております。表示価格は、消費税込みの価格となっております。<br>
+・商品代金以外の費用<br>
+インターネットにて商品をご利用いただくため、送料は発生いたしません。<br>
+インターネット接続料金・通信料金等はお客様の負担となります。<br>
+・申込期間<br>
+対象となるコンテンツごとの表示がある場合、当該表示された期間。<br>
+・お支払方法<br>
+商品購入ページに掲載しております。<br>
+・商品の引き渡し時期<br>
+ご購入後、すぐにご利用いただけます。<br>
+・お申込み完了後のキャンセル・返品について<br>
+お申込み完了後のキャンセル・コンテンツの返品及び交換はできないものとします。
+			</div>
+			
+			<div id="content4" style="display:none">
+資金決済法に基づく表示<br>
+・発行事業者<br>
+ANTIC TECNOLOGY LIMITED<br>
+ROOM 605,6/F,FA YUEN COMMERCIAL BUILDING,75-77 FA YUEN STREET, MONGKOK,KOWLOON,HONGKONG<br>
+・購入限度額等(支払可能金額等)<br>
+お客様の年齢により、以下の通り、1ヶ月における購入限度額がございます。<br>
+16歳未満 1ヶ月 5,000円まで<br>
+16歳以上20歳未満 1ヶ月 20,000円まで<br>
+20歳以上 なし<br>
+・有効期間<br>
+購入された日から180日です(有償分と無償分を同時に保有している場合、有償分が先に消費されます)。<br>
+・ご相談窓口<br>
+お問い合わせについては<br>
+公式サイトの「お問い合わせ」より受け付けております。<br>
+受付時間：月～金曜日 10：00～18：00（土・日・祝日および弊社指定休日を除く）<br>
+・利用場所<br>
+購入したタイトル内でご利用いただけます。<br>
+・ご利用上の注意<br>
+原則として商品販売後の払い戻しは致しません。<br>
+※システム障害時やメンテナンス等により一時的に商品の利用ができない場合があります。<br>
+・未使用残高のご確認方法<br>
+ゲーム内でご確認いただけます。
+			</div>
+
+			<div id="content5" style="display:none">
+sangokuregalia.info@gmail.com<br><br>
+受付時間：月～金曜日 10：00～18：00<br>
+（土・日・祝日および弊社指定休日を除く）<br>
+お問い合わせ内容をご記入の上、上記のメールアドレスまでご連絡ください。<br>
+※「sangokuregalia.info@gmail.com」からのメールが受信できるよう設定をお願い致します。
+			</div>
+            <font color="#000000">
+				<a href="javascript:copyWmodal('1');" class="copy"><font color="#000000">利用規約</font></a>
+				
+				<font color="6f6f6f">&nbsp;|&nbsp;</font>
+				<a href="javascript:copyWmodal('2');" class="copy"><font color="#000000">プライバシーポリシー</font></a>
+				
+				<font color="6f6f6f">&nbsp;|&nbsp;</font>
+				<a href="javascript:copyWmodal('3');" class="copy"><font color="#000000">特定商取引法</font></a>
+				
+				
+				<font color="6f6f6f">&nbsp;|&nbsp;</font>
+				<a href="javascript:copyWmodal('4');" class="copy"><font color="#000000">資金決済法</font></a>
+				
+				<font color="6f6f6f">&nbsp;|&nbsp;</font>
+				<a href="javascript:copyWmodal('5');" class="copy"><font color="#000000">お問い合わせ</font></a>
+
+            </font>
+        </div>
+		
+        <div class="footer_copy" align="center">
+		©ANTIC TECNOLOGY LIMITED. All Rights Reserved.
+		</div>
+		
+        <img src="./images/blank_copy.png" />
+    </div>
+</div>
+
+
+
+</body>
+</html>
+</body>

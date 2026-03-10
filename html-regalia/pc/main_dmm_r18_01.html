@@ -1,0 +1,67 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<script src="https://libs.games.dmm.com/js/dmg_i3_tracking_tag.js"></script>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge, chrome=1" />
+<meta name="referrer" content="origin"/> 
+<meta name="description" content="三国レガリア">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:type" content="website">
+<meta property="og:title" content="三国レガリア">
+<meta property="og:description" content="三国レガリア">
+<meta property="og:image" content="./images/sns-share.jpg">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="三国レガリア">
+<meta name="twitter:description" content="三国レガリア">
+<meta name="twitter:image" content="./images/sns-share.jpg">
+<link rel="shortcut icon" href="./favicon.ico" type="image/x-icon">
+
+<title>三国レガリア</title>
+<!-- アップロードしたパスに変更 -->
+<link rel="stylesheet" href="ageVerification/index.css">
+<script src="./js/jquery-2.2.4.min.js"></script>
+
+<!-- アップロードしたパスに変更 -->
+
+<script>
+<!--
+function mainPage() {
+	$.get( "r18_s01.html", function( data ) {	
+		$("#mainPage").html(data);
+		$("#agePage").hide();
+		$("#mainPage").show();
+	});
+	$("#agePage").hide();
+	$("#mainPage").show();
+}
+//-->
+</script>
+</head>
+<div id="agePage">
+<body>
+<!-- 今回追記する部分 -->
+	<section class="common-age-verification" id="common-age-verification">
+	<!-- アップロードしたパスに変更 -->
+   	<h1 class="common-age-verification-heading">あなたは18歳以上ですか？</h1>
+    	<p class="common-age-verification-description">
+      	  	ここから先は、アダルト商品を扱うサイトです。<br />
+        	18歳未満の方のアクセスは固くお断りします。
+    	</p>
+    	<button type="button" onclick="javascript:mainPage();" class="common-age-verification-button common-age-verification-button-agree" id="common-age-verification-agree">はい</button>
+    	<a href="https://games.dmm.com/" class="common-age-verification-button common-age-verification-button-disagree">いいえ</a>
+	</section>
+<!-- 今回追記する部分 -->
+
+
+<section class="hogehoge" >
+
+</body>
+</div>
+
+
+<div id="mainPage" style="display:none;">
+<body style="background:transparent url(./images/bg.jpg?v=20240001)">
+</div>
+</html>
